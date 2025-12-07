@@ -11,12 +11,14 @@
 
 <body>
 
-             <!-- Navigation link -->
-        <nav>
-            <a href="{{ url_for('about') }}">About</a>
-        </nav>
-     <div class="container">
+    <!-- Navigation link -->
+    <nav>
+        <a href="{{ url_for('about') }}">About</a>
+    </nav>
+
+    <div class="container">
         <h1>Fertility Predictor</h1>
+
         <form method="POST">
             <label>First day of last menstrual period:</label>
             <input type="date" name="start_date" required><br><br>
@@ -24,27 +26,70 @@
             <label>Cycle length (days):</label>
             <input type="number" name="cycle_length" min="20" max="40" required><br><br>
 
+            <!-- 🔵 NEW STM INPUTS ADDED -->
+            <hr>
+
+            <label>Basal Body Temperature (optional):</label>
+            <input type="number" name="bbt" step="0.01" placeholder="e.g. 36.6"><br><br>
+
+            <label>Cervical Mucus Type (optional):</label>
+            <select name="mucus">
+                <option value="">-- Select --</option>
+                <option value="dry">Dry</option>
+                <option value="sticky">Sticky</option>
+                <option value="creamy">Creamy</option>
+                <option value="stretchy">Stretchy</option>
+            </select><br><br>
+
             <button type="submit">Predict</button>
         </form>
-
+        
         {% if result %}
-        {% if result is string %}
+    {% if result is string %}
         <p>{{ result }}</p>
-        {% else %}
+    {% else %}
         <h2>Next 30 Days Fertility:</h2>
-        <ul>
-            {% for day in result %}
-            <li>
-                {{ day.date }} - Day {{ day.day }}: {{ day.level }}
-            </li>
-            {% endfor %}
-        </ul>
-        {% endif %}
-        {% endif %}
+
+        <table class="fertility-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Day</th>
+                    <th>Fertility Level</th>
+                    <th>STM Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for day in result %}
+                    <tr class="
+                        {% if day.level == 'More Fertile' %} more-fertile 
+                        {% elif day.level == 'Medium Fertile' %} medium-fertile
+                        {% else %} less-fertile
+                        {% endif %}
+                    ">
+                        <td>{{ day.date }}</td>
+                        <td>{{ day.day }}</td>
+                        <td>{{ day.level }}</td>
+                        <td>
+                            {% if day.stm %}
+                                <strong>{{ day.stm }}</strong>
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endif %}
+
+
     </div>
+
     <footer>
         <p>&copy; 2025 Fertility Predictor</p>
     </footer>
-</body>
 
+</body>
 </html>

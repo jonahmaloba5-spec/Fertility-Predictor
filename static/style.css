@@ -7,13 +7,6 @@ body {
     min-height: 100vh;
     flex-direction: column;
     margin: 0;
-    background-image: url("image_copy.png");
-    /* ../ moves up to static folder */
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-        
-    
 }
 
 .container {
@@ -69,4 +62,50 @@ footer {
     margin-top: 20px;
     font-size: 0.9em;
     color: #777;
+}
+
+/* Table styling */
+.fertility-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 1em;
+}
+
+.fertility-table th,
+.fertility-table td {
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+.fertility-table th {
+    background-color: #f5f5f5;
+    font-weight: bold;
+}
+
+/* Row colors */
+.more-fertile {
+    background-color: #ffe5e5;
+    /* light red */
+}
+
+.medium-fertile {
+    background-color: #fff4cc;
+    /* light yellow */
+}
+
+.less-fertile {
+    background-color: #e9f7ef;
+    /* light green */
+}
+
+/* STM note styling */
+td strong {
+    color: #0066cc;
+}
+
+/* Table row hover effect */
+.fertility-table tr:hover {
+    background-color: #f7f7f7;
 }
