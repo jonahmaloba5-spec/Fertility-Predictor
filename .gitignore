@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+instance/
+.webassets-cache
+.flaskenv
+
+# macOS
+.DS_Store
+
+# IDEs
+.idea/
+.vscode/
+*.sublime-*
+
+# Other
+*.sqlite3
