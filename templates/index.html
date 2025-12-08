@@ -20,19 +20,19 @@
         <h1>Fertility Predictor</h1>
 
         <form method="POST">
-            <label>First day of last menstrual period:</label>
+            <label>Enter Your First day of last menstrual period:</label>
             <input type="date" name="start_date" required><br><br>
 
-            <label>Cycle length (days):</label>
+            <label>Enter Cycle length (days):</label>
             <input type="number" name="cycle_length" min="20" max="40" required><br><br>
 
             <!-- 🔵 NEW STM INPUTS ADDED -->
             <hr>
 
-            <label>Basal Body Temperature (optional):</label>
+            <label>Enter Basal Body Temperature (optional):</label>
             <input type="number" name="bbt" step="0.01" placeholder="e.g. 36.6"><br><br>
 
-            <label>Cervical Mucus Type (optional):</label>
+            <label>Choose Cervical Mucus Type (optional):</label>
             <select name="mucus">
                 <option value="">-- Select --</option>
                 <option value="dry">Dry</option>
